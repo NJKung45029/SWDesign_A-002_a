@@ -1,0 +1,39 @@
+```mermaid
+classDiagram
+    class Student {
+        -studentId: String
+        -password: String
+        -name: String
+        +register(): void
+        +search(): Student
+        +authenticate(): boolean
+        +applySubject(): void
+        +viewGrade(): String
+    }
+
+    class Professor {
+        -professorId: String
+        -password: String
+        -name: String
+        +register(): void
+        +search(): Professor
+        +authenticate(): boolean
+        +registerSubject(): void
+        +inputScore(): String
+    }
+
+    class Subject {
+        -subjectId: String
+        -studentId: String
+        -professorId: String
+        -subjectName: String
+        -score: int
+        -grade: String
+        +calculateGrade(score: int): String
+    }
+
+    %% Relationships and Multiplicity
+    Professor "1" -- "1..3" Subject : manages
+    Student "3..5" -- "30..35" Subject : enrolls
+    
+    note for Subject "Grade Logic:\nscore >= 90: A\nscore >= 80: B\nscore >= 70: C\nelse: D"
